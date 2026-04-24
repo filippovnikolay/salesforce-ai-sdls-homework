@@ -1,0 +1,116 @@
+<template>
+  <lightning-card title="Capture Lead" icon-name="standard:lead">
+    <div class="slds-p-around_small">
+      <lightning-input
+        label="First Name"
+        value={firstName}
+        data-field="firstName"
+        onchange={handleFieldChange}
+      ></lightning-input>
+      <lightning-input
+        class="slds-m-top_small"
+        label="Last Name"
+        value={lastName}
+        data-field="lastName"
+        required
+        message-when-value-missing="Last Name is required."
+        onchange={handleFieldChange}
+      ></lightning-input>
+      <template if:true={fieldErrors.lastName}>
+        <div
+          class="slds-text-color_error slds-text-body_small slds-m-top_xx-small"
+        >
+          {fieldErrors.lastName}
+        </div>
+      </template>
+
+      <lightning-input
+        class="slds-m-top_small"
+        type="email"
+        label="Email"
+        value={email}
+        data-field="email"
+        required
+        message-when-value-missing="Email is required."
+        onchange={handleFieldChange}
+      ></lightning-input>
+      <template if:true={fieldErrors.email}>
+        <div
+          class="slds-text-color_error slds-text-body_small slds-m-top_xx-small"
+        >
+          {fieldErrors.email}
+        </div>
+      </template>
+
+      <lightning-input
+        class="slds-m-top_small"
+        type="tel"
+        label="Phone"
+        value={phone}
+        data-field="phone"
+        onchange={handleFieldChange}
+      ></lightning-input>
+
+      <lightning-input
+        class="slds-m-top_small"
+        label="Company"
+        value={company}
+        data-field="company"
+        required
+        message-when-value-missing="Company is required."
+        onchange={handleFieldChange}
+      ></lightning-input>
+      <template if:true={fieldErrors.company}>
+        <div
+          class="slds-text-color_error slds-text-body_small slds-m-top_xx-small"
+        >
+          {fieldErrors.company}
+        </div>
+      </template>
+
+      <lightning-combobox
+        class="slds-m-top_small"
+        name="leadSource"
+        label="Lead Source"
+        value={leadSource}
+        options={leadSourceOptions}
+        data-field="leadSource"
+        required
+        message-when-value-missing="Lead Source is required."
+        onchange={handleFieldChange}
+      ></lightning-combobox>
+      <template if:true={fieldErrors.leadSource}>
+        <div
+          class="slds-text-color_error slds-text-body_small slds-m-top_xx-small"
+        >
+          {fieldErrors.leadSource}
+        </div>
+      </template>
+
+      <lightning-textarea
+        class="slds-m-top_small"
+        label="Notes"
+        value={captureNotes}
+        data-field="captureNotes"
+        maxlength="500"
+        onchange={handleFieldChange}
+      ></lightning-textarea>
+      <template if:true={fieldErrors.captureNotes}>
+        <div
+          class="slds-text-color_error slds-text-body_small slds-m-top_xx-small"
+        >
+          {fieldErrors.captureNotes}
+        </div>
+      </template>
+
+      <button
+        class="slds-button slds-button_brand slds-m-top_medium"
+        type="button"
+        onclick={handleSubmit}
+        disabled={isSubmitDisabled}
+      >
+        Create Lead
+      </button>
+    </div>
+  </lightning-card>
+</template>

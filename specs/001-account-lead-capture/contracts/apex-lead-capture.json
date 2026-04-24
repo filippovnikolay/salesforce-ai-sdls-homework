@@ -1,0 +1,67 @@
+{
+  "service": "LeadCaptureController",
+  "description": "Creates Lead records from Account context; LWC calls via @salesforce/apex/imperative API.",
+  "method": "createLeads",
+  "auraEnabled": true,
+  "lwcInvocation": "createLeads({ requests: LeadCaptureRequest[] })",
+  "request": {
+    "type": "object",
+    "required": ["requests"],
+    "properties": {
+      "requests": {
+        "type": "array",
+        "minItems": 1,
+        "description": "Bulk-safe list; UI sends one element per submit.",
+        "items": {
+          "type": "object",
+          "required": [
+            "accountId",
+            "lastName",
+            "email",
+            "company",
+            "leadSource"
+          ],
+          "properties": {
+            "accountId": {
+              "type": "string",
+              "description": "15- or 18-char Account Id from record page"
+            },
+            "firstName": { "type": "string" },
+            "lastName": { "type": "string" },
+            "email": { "type": "string", "format": "email" },
+            "phone": { "type": "string" },
+            "company": { "type": "string" },
+            "leadSource": {
+              "type": "string",
+              "enum": ["Web", "Phone Inquiry", "Partner Referral", "Other"]
+            },
+            "captureNotes": { "type": "string", "maxLength": 500 }
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["success"],
+      "properties": {
+        "success": { "type": "boolean" },
+        "leadId": { "type": "string" },
+        "leadName": {
+          "type": "string",
+          "description": "For success toast, e.g. First Last"
+        },
+        "message": {
+          "type": "string",
+          "description": "Error or informational text when success is false"
+        }
+      }
+    },
+    "description": "Parallel outcomes per request index (align with request order)."
+  },
+  "errors": {
+    "description": "Implementation may use AuraHandledException for unexpected faults; normal business/DML errors should still populate response[].message where possible."
+  }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_Account__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Account record from which this Lead was captured.</description>
+    <externalId>false</externalId>
+    <label>Source Account</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Captured Leads</relationshipLabel>
+    <relationshipName>Captured_Leads_From_Source</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>
